@@ -2,6 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    background-color: #f9fafb;
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    /* Soft dark gradient background */
+    background: linear-gradient(135deg, #020202 0%, #060914 50%, #0c081a 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+/* Glass panel styling globally */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Custom glow effect */
+.glow-border {
+  box-shadow: 0 0 15px 0 rgba(139, 92, 246, 0.4);
+}
+.glow-border:hover {
+  box-shadow: 0 0 25px 5px rgba(139, 92, 246, 0.6);
+  border-color: rgba(139, 92, 246, 0.8);
 }
