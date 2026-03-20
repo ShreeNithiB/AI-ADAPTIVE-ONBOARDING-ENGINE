@@ -1,0 +1,11 @@
+{
+    "JavaScript": [],
+    "Python": [],
+    "SQL": [],
+    "React": ["JavaScript"],
+    "Next.js": ["React"],
+    "FastAPI": ["Python"],
+    "Machine Learning": ["Python", "SQL"],
+    "AWS": [],
+    "Docker": []
+}

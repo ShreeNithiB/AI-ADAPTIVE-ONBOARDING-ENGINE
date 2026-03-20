@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.env
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+.pytest_cache/
