@@ -1,5 +1,5 @@
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
-from models.schemas import AnalysisResponse, Skill, GapAnalysis, LearningPathStep
+from models.schemas import AnalysisResponse, Skill, GapAnalysis, LearningPathStep, AdaptiveRoadmap
 from services.resume_parser import parse_pdf_resume
 from services.jd_parser import parse_jd
 from services.skill_extractor import extract_skills, extract_jd_skills
@@ -28,11 +28,11 @@ async def analyze_candidate(resume: UploadFile = File(...), jd_text: str = Form(
         
     jd_skills = [normalize_skill(s) for s in raw_jd_skills]
     gap_data = analyze_gap(resume_skills, jd_skills)
-    learning_pathway = generate_learning_path(gap_data["missing_skills"], resume_skills)
+    adaptive_data = generate_learning_path(gap_data["missing_skills"], resume_skills, jd_skills)
     
     return AnalysisResponse(
         extracted_resume_skills=[Skill(**s) for s in resume_skills],
         extracted_jd_skills=jd_skills,
         skill_gaps=GapAnalysis(**gap_data),
-        learning_pathway=[LearningPathStep(**step) for step in learning_pathway]
+        adaptive_roadmap=AdaptiveRoadmap(**adaptive_data)
     )
