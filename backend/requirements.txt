@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+pydantic
+pdfplumber
+networkx
+python-multipart
